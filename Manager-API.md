@@ -113,3 +113,75 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 |serverId|`serverId=12345678abcdefg`查询12345678abcdefg这个serverId所属的角色, 因为serverId在mc客户端/服务端双方完成登录验证后就会被清除, 所以具有很强的时效性(几秒到几分钟内失效)|
 
 例如, `/api/profiles?banned=true&skin=ALEX&skin=&cape=` 查询了所有被封禁的, 使用默认皮肤和披风的(或者说没有披风和皮肤的) alex角色.
+
+### 查询某个角色的信息
+请求方法和路径: `GET /api/profiles/<角色uuid>`
+
+如果成功, 则返回角色的完整信息. 如果角色不存在则返回404.
+
+返回格式:
+```
+{
+  "uuid" : "<角色uuid>",
+  "name" : "<昵称>",
+  "owner" : "<所属账号id>",
+  "banned" : <是否被封禁(true/false)>,
+  "skin" : "<皮肤的URL, 空串则代表没有皮肤>",
+  "cape" : "<披风的URL, 空串则代表没有披风>",
+  "model" : "<角色类型(STEVE/ALEX)>"
+}
+```
+
+### 新建角色
+请求方法和路径: `POST /api/profiles`
+请求格式:
+```
+{
+  "uuid" : "<角色uuid>",
+  "name" : "<昵称>",
+  "owner" : "<所属账号id>",
+  "banned" : <是否被封禁(true/false), 可选, 默认false>,
+  "skin" : "<皮肤的URL, 空串则代表没有皮肤, 可选, 默认为空>",
+  "cape" : "<披风的URL, 空串则代表没有披风, 可选, 默认为空>",
+  "model" : "<角色类型(STEVE/ALEX), 可选, 默认为STEVE>"
+}
+```
+如果创建成功, 则返回新角色的完整信息, 返回格式同`GET /api/profiles/<角色uuid>`. 如果角色已存在, 或昵称发生冲突, 则返回409. 如果属主账号不存在, 则返回400.
+
+### 更新角色信息
+请求方法和路径: `POST /api/profiles/<角色uuid>`
+
+请求格式:
+```
+{
+  "name" : "<新的昵称, 可选>",
+  "banned" : <是否封禁(true/false), 可选>,
+  "skin" : "<皮肤的URL, 空串则代表没有皮肤, 可选>",
+  "cape" : "<披风的URL, 空串则代表没有披风, 可选>",
+  "model" : "<角色类型(STEVE/ALEX), 可选>"
+}
+```
+如果成功更新, 则返回更新后角色的信息, 返回格式同`GET /api/profiles/<角色uuid>`. 如果角色不存在, 返回404. 如果新的昵称和其它角色发生冲突, 返回409.
+
+### 删除角色
+请求方法和路径: `DELETE /api/profiles/<角色uuid>`
+
+如果删除成功则返回204 No Content. 若角色不存在则返回404.
+
+## mc服务端访问控制API
+### 查询规则
+// TODO
+### 查询针对某个主机的规则
+// TODO
+### 新建规则
+// TODO
+### 更新规则
+// TODO
+### 删除规则
+// TODO
+
+## 签名密钥管理API
+### 获取密钥
+// TODO
+### 上传密钥
+// TODO
