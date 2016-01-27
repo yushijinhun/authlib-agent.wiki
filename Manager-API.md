@@ -252,3 +252,5 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 请求方法及路径: `POST /api/privatekey.der`
 
 请求格式: Content-Type为`application/octet-stream`, 请求体为一个未加密的DER格式的PKCS8 RSA私钥, 如果想要将私钥设置为null(即关闭数字签名功能), 则请求体可以为一个零长度流.
+
+**注意:** 如果security.allowUploadPrivateKey为false, 则请求会被拒, 返回403.
