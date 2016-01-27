@@ -239,7 +239,16 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 如果删除成功则返回204 No Content. 若规则不存在则返回404.
 
 ## 签名密钥管理API
+该API提供了对数字签名私钥的管理. 数字签名使用RSA密钥.
+
 ### 获取密钥
-// TODO
+请求方法及路径: `GET /api/privatekey.der`
+
+返回一个未加密的DER格式的PKCS8 RSA私钥, Content-Type为`application/octet-stream`. 如果没有密钥(即没有开启签名功能), 则返回一个零长度的流.
+
+**注意:** 如果security.allowDownloadPrivateKey为false, 则请求会被拒, 返回403.
+
 ### 上传密钥
-// TODO
+请求方法及路径: `POST /api/privatekey.der`
+
+请求格式: Content-Type为`application/octet-stream`, 请求体为一个未加密的DER格式的PKCS8 RSA私钥, 如果想要将私钥设置为null(即关闭数字签名功能), 则请求体可以为一个零长度流.
