@@ -138,7 +138,7 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 请求格式:
 ```
 {
-  "uuid" : "<角色uuid>",
+  "uuid" : "<角色uuid, 可选, 默认随机生成>",
   "name" : "<昵称>",
   "owner" : "<所属账号id>",
   "banned" : <是否被封禁(true/false), 可选, 默认false>,
