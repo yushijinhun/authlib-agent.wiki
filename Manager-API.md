@@ -87,3 +87,29 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 请求方法和路径: `DELETE /api/accounts/<账号id>`
 
 如果删除成功则返回204 No Content. 若账号不存在则返回404.
+
+## 角色API
+### 查询角色
+请求方法及路径: `GET /api/profiles`
+
+返回格式:
+```
+[
+  "角色uuid1",
+  "角色uuid2",
+  ...
+]
+```
+可以在URL的Query中指定查询参数, 如果没有指定任何参数, 则认为是查询所有角色.
+
+|key     |例子                                                                                                 |
+|--------|-----------------------------------------------------------------------------------------------------|
+|name    |`name=character_`查询昵称是character_的角色, 不能为空串                                                 |
+|owner   |`owner=account_`查询账号account_所属的角色, 不能为空串                                                   |
+|banned  |`banned=true`查询被封禁的角色, `banned=false`查询未被封禁的角色                                          |
+|skin    |`skin=http://example.com/skin_.png`查询使用`http://example.com/skin_.png`作为皮肤的角色, 空串代表没有皮肤 |
+|cape    |`cape=http://example.com/cape_.png`查询使用`http://example.com/cape_.png`作为披风的角色, 空串代表没有披风 |
+|model   |`model=STEVE`查询steve类型的角色, `model=ALEX`查询alex类型的角色, 注意区分大小写                          |
+|serverId|`serverId=12345678abcdefg`查询12345678abcdefg这个serverId所属的角色, 因为serverId在mc客户端/服务端双方完成登录验证后就会被清除, 所以具有很强的时效性(几秒到几分钟内失效)|
+
+例如, `/api/profiles?banned=true&skin=ALEX&skin=&cape=` 查询了所有被封禁的, 使用默认皮肤和披风的(或者说没有披风和皮肤的) alex角色.
