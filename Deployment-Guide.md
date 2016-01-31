@@ -1,0 +1,50 @@
+本文将引导您部署yggdrasil-backend.
+
+下面将在Debian环境下, Tomcat作为Web容器, MySQL作为数据库, 进行演示.
+
+## 安装Redis
+执行`sudo apt-get install redis-server`.
+
+执行`redis-cli config set notify-keyspace-events Ex`开启Redis对key过期通知的支持.
+> 如果提示`(error) ERR Unsupported CONFIG parameter: notify-keyspace-events`则说明Redis版本过低, 可以自己编译安装.
+
+## 配置MySQL
+安装过程略, 这里将新建一个数据库和用户给yggdrasil-backend使用, 数据库名叫yggdrasil, 用户名为yggdrasil, 密码为123456. 执行SQL:
+```sql
+CREATE DATABASE yggdrasil;
+CREATE USER 'yggdrasil'@'localhost' IDENTIFIED BY '123456';
+GRANT Alter,Create,Delete,Drop,Index,Insert,References,Select,Update ON yggdrasil.* TO 'yggdrasil'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+## 构建authlib-agent
+构建依赖: OpenSSL, Maven, jdk1.8以上
+
+下载authlib-agent的源码, 然后编辑configure.sh, 按情况修改配置. 下面对一些配置项进行介绍:
+
+**AGENT_API_ROOT**: 即yggdrasil-backend的api root. 如我要把验证服务部署到`https://auth.example.com/`下, 那么就填`https://auth.example.com/`.
+
+配置完后执行`./build.sh`进行构建. 如果构建顺利完成则会在当前目录下产生`authlibagent.jar`和`yggdrasil-backend.war`, 它们分别是加载到Minecraft Client/Server中的javaagent, 和yggdrasil后端.
+
+## 配置tomcat并部署yggdrasil-backend
+`yggdrasil-backend.war`需要运行在web容器中, 要求的jre最低版本为1.8. 下面以tomcat为例. 使用其它web容器的可以参阅相应的文档.
+
+yggdrasil-backend需要使用jndi数据源. 首先修改`<tomcat目录>/conf/context.xml`. 在`<Context>...</Context>`间添加:
+```xml
+<Resource name="yggdrasilDataSource" auth="Container" type="javax.sql.DataSource" username="<数据库的用户名>" password="<数据库的密码>" driverClassName="<jdbc驱动的全限定名>" url="<数据库的url>"/
+```
+例如, 我使用MySQL, 用户名为`yggdrasil`, 密码为`123456`, 使用`yggdrasil`这个数据库, 并且MySQL部署在本机上, 那么我的jndi数据源应该如下配置:
+```xml
+<Resource name="yggdrasilDataSource" auth="Container" type="javax.sql.DataSource" username="yggdrasil" password="123456" driverClassName="com.mysql.jdbc.Driver" url="jdbc:mysql://localhost/yggdrasil"/>
+```
+然后在`<tomcat目录>/lib`下放置对应的jdbc驱动. 以MySQL为例, MySQL的jdbc驱动可从[Maven](https://search.maven.org/#search|ga|1|g%3A%22mysql%22%20a%3A%22mysql-connector-java%22)上下载.
+
+将`yggdrasil-backend.war`复制到`<tomcat目录>/webapps`下, 启动tomcat, 这时yggdrasil-backend应该已经在`/yggdrasil-backend`上运行了.
+
+#### 解决内存泄露
+为了防止webapp反复热部署造成内存泄露, 编辑`<tomcat目录>/conf/server.xml`, 在`<Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />`的`classesToInitialize`中添加`java.util.prefs.FileSystemPreferences`(如果使用MySQL则还需要添加`com.mysql.jdbc.Driver`, 多个类之间用`,`分隔).
+```xml
+<Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" classesToInitialize="java.util.prefs.FileSystemPreferences" />
+
+## 配置Apache/Nginx
+由于yggdrasil-backend的没有对管理api没有进行访问控制, 所以强烈不建议直接把tomcat对外暴露. 举上文的例子, 如果AGENT_API_ROOT为`https://auth.example.com/`, 那么就可以在auth.example.com上配置虚拟目录反向代理, 将`/`反向代理到tomcat的`/yggdrasil-backend/yggdrasil`.
