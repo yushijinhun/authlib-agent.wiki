@@ -52,8 +52,7 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
     "<角色1的uuid>",
     "<角色2的uuid>",
     ...
-  ],
-  "selectedProfile" : "<目前选择的角色的uuid>"
+  ]
 }
 ```
 
@@ -78,10 +77,9 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 {
   "banned" : <是否封禁(true/false), 可选>,
   "twitchToken" : "<twitchToken, 空代表未绑定twitch, 可选>"
-  "selectedProfile" : "<要选择的角色的uuid, 空代表不选择任何一个角色, 可选>"
 }
 ```
-如果成功更新, 则返回更新后账号的信息, 返回格式同`GET /api/accounts/<账号id>`. 如果账号不存在, 返回404. 如果要选择的角色不存在, 则返回400, 若要选择的角色并不属于该账号, 返回409.
+如果成功更新, 则返回更新后账号的信息, 返回格式同`GET /api/accounts/<账号id>`. 如果账号不存在, 返回404.
 
 ### 删除账号
 请求方法和路径: `DELETE /api/accounts/<账号id>`
