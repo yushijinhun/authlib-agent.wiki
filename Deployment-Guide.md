@@ -49,3 +49,6 @@ yggdrasil-backend需要使用jndi数据源. 首先修改`<tomcat目录>/conf/con
 
 ## 配置Apache/Nginx
 由于yggdrasil-backend的没有对管理api没有进行访问控制, 所以强烈不建议直接把tomcat对外暴露. 举上文的例子, 如果AGENT_API_ROOT为`https://auth.example.com/`, 那么就可以在auth.example.com上配置虚拟目录反向代理, 将`/`反向代理到tomcat的`/yggdrasil-backend/yggdrasil`.
+
+## 在启动器/客户端/服务端中加载authlibagent
+authlibagent.jar适用于所有java编写(或jvm语言编写)的启动器/客户端/服务端等, 需要在启动时在JVM参数中加入`-javaagent:<authlibagent.jar路径>`. 或者可以配置环境变量`JAVA_TOOL_OPTIONS`, 将其值设为`-javaagent:<authlibagent.jar路径>`.
