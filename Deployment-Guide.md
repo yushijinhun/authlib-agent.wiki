@@ -6,7 +6,7 @@
 执行`sudo apt-get install redis-server`.
 
 执行`redis-cli config set notify-keyspace-events Ex`开启Redis对key过期通知的支持.
-> 如果提示`(error) ERR Unsupported CONFIG parameter: notify-keyspace-events`则说明Redis版本过低, 可以自己编译安装.
+> 如果提示 (error) ERR Unsupported CONFIG parameter: notify-keyspace-events 则说明Redis版本过低, 可以自己编译安装.
 
 ## 配置MySQL
 安装过程略, 这里将新建一个数据库和用户给yggdrasil-backend使用, 数据库名叫yggdrasil, 用户名为yggdrasil, 密码为123456. 执行SQL:
@@ -41,7 +41,7 @@ yggdrasil-backend需要使用jndi数据源. 首先修改`<tomcat目录>/conf/con
 
 将`yggdrasil-backend.war`复制到`<tomcat目录>/webapps`下, 启动tomcat, 这时yggdrasil-backend应该已经在`/yggdrasil-backend`上运行了.
 
-#### 解决内存泄露
+### 解决内存泄露
 为了防止webapp反复热部署造成内存泄露, 编辑`<tomcat目录>/conf/server.xml`, 在`<Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />`的`classesToInitialize`中添加`java.util.prefs.FileSystemPreferences`(如果使用MySQL则还需要添加`com.mysql.jdbc.Driver`, 多个类之间用`,`分隔).
 ```xml
 <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" classesToInitialize="java.util.prefs.FileSystemPreferences" />
@@ -50,8 +50,28 @@ yggdrasil-backend需要使用jndi数据源. 首先修改`<tomcat目录>/conf/con
 ## 配置Apache/Nginx
 由于yggdrasil-backend的没有对管理api没有进行访问控制, 所以强烈不建议直接把tomcat对外暴露. 举上文的例子, 如果AGENT_API_ROOT为`https://auth.example.com/`, 那么就可以在auth.example.com上配置虚拟目录反向代理, 将`/`反向代理到tomcat的`/yggdrasil-backend/yggdrasil`.
 
+### 防止XFF伪造
+> 关于XFF头(X-Forwarded-For)和XFF头伪造相关内容可以参阅Jerry Qu的[博文](https://imququ.com/post/x-forwarded-for-header-in-http.html).
+
+yggdrasil-backend会读取XFF头来获取客户端的真实ip, 以便进行[访问控制](https://github.com/yushijinhun/authlib-agent/wiki/Manager-API#mc%E6%9C%8D%E5%8A%A1%E7%AB%AF%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6api). 但因为XFF头可以被伪造, 所以会造成安全隐患. 解决方法是在第一级反向代理上清除客户端请求中的XFF头.
+
+#### 对于Apache
+在apache配置文件中添加:
+```
+LoadModule headers_module modules/mod_headers.so
+```
+以及
+```
+RequestHeader unset X-Forwarded-For
+```
+
+#### 对于Nginx
+```
+proxy_set_header X-Forwarded-For $remote_addr;
+```
+
 ## 在启动器/客户端/服务端中加载authlibagent
 authlibagent.jar适用于所有java编写(或jvm语言编写)的启动器/客户端/服务端等, 需要在启动时在JVM参数中加入`-javaagent:<authlibagent.jar路径>`. 或者可以配置环境变量`JAVA_TOOL_OPTIONS`, 将其值设为`-javaagent:<authlibagent.jar路径>`.
 
-#### authlibagent参数
+### authlibagent参数
 authlibagent默认会监控所有类加载(白名单内的包除外), 对字节码中的字符串常量进行分析和替换. 一般来说, 这不会造成明显的性能损耗. 该功能可以提供在`-javaagent:<authlibagent.jar路径>`后添加`=-exhaustive`关闭(添加`=+exhaustive`则开启, 该功能默认开启). 此时, authlibagent只会监控authlib中及bungeecord中几个的类, 进行预设好的字节码替换.
