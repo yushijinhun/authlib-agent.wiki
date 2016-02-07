@@ -22,13 +22,10 @@ FLUSH PRIVILEGES;
 
 下载authlib-agent的源码, 然后编辑configure.sh, 按情况修改配置. 下面对一些配置项进行介绍:
 
-***
-
-**AGENT_API_ROOT**: 即yggdrasil-backend的api root. 如我要把验证服务部署到`https://auth.example.com/`下, 那么就填`https://auth.example.com/`.
-
-**AGENT_SKIN_DOMAINS**: 可以参阅[Skins & Capes # authlib的材质白名单机制](https://github.com/yushijinhun/authlib-agent/wiki/Skins-&-Capes#authlib%E7%9A%84%E6%9D%90%E8%B4%A8%E7%99%BD%E5%90%8D%E5%8D%95%E6%9C%BA%E5%88%B6).
-
-***
+|配置项名称         |备注|
+|------------------|---|
+|AGENT_API_ROOT    |即yggdrasil-backend的api root. 如我要把验证服务部署到`https://auth.example.com/`下, 那么就填`https://auth.example.com/`.|
+|AGENT_SKIN_DOMAINS|可以参阅[Skins & Capes # authlib的材质白名单机制](https://github.com/yushijinhun/authlib-agent/wiki/Skins-&-Capes#authlib%E7%9A%84%E6%9D%90%E8%B4%A8%E7%99%BD%E5%90%8D%E5%8D%95%E6%9C%BA%E5%88%B6).|
 
 配置完后执行`./build.sh`进行构建. 如果构建顺利完成则会在当前目录下产生`authlibagent.jar`和`yggdrasil-backend.war`, 它们分别是加载到Minecraft Client/Server中的javaagent, 和yggdrasil后端.
 
