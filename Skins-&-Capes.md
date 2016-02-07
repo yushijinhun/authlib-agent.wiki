@@ -18,7 +18,6 @@ https://textures.example.com/skin?player=testuser // 这里文件名就变成了
 
 ## 披风的格式
 对于披风有以下约定:
-* 图像格式应为PNG
 * 图像大小应为64x32
 * 若原图像大小不足64x32, 则多余部分使用透明像素补全
 
