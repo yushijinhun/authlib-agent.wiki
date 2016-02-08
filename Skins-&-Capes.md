@@ -25,14 +25,16 @@ https://textures.example.com/skin?player=testuser // 这里文件名就变成了
 
 下面给出一段java代码作为示例, 可以把图像补足到64x32.
 ```java
-BufferedImage src = ImageIO.read(new File("src.png"));
-BufferedImage dest = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
-Graphics2D g = dest.createGraphics();
-g.setColor(new Color(0, 0, 0, 0));
-g.fillRect(0, 0, dest.getWidth(), dest.getHeight());
-g.drawImage(src, 0, 0, null);
-g.dispose();
-ImageIO.write(dest, "PNG", new File("dest.png"));
+void convertCape(File srcFile, File destFile) throws IOException {
+	BufferedImage src = ImageIO.read(srcFile);
+	BufferedImage dest = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+	Graphics2D g = dest.createGraphics();
+	g.setColor(new Color(0, 0, 0, 0));
+	g.fillRect(0, 0, dest.getWidth(), dest.getHeight());
+	g.drawImage(src, 0, 0, null);
+	g.dispose();
+	ImageIO.write(dest, "PNG", destFile);
+}
 ```
 ## authlib的材质白名单机制
 较高版本的authlib引入了材质白名单机制, 防止从未经授权的域名下载材质. authlib-agent提供了对此白名单的修改, 可以对[configure.sh](https://github.com/yushijinhun/authlib-agent/blob/master/configure.sh)中的`AGENT_SKIN_DOMAINS`进行配置. 填写在`AGENT_SKIN_DOMAINS`中的域名后缀将被添加到authlib的材质白名单. 白名单中默认包含下面的两项mojang的域名后缀:
