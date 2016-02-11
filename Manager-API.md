@@ -107,6 +107,7 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 |banned  |`banned=true`查询被封禁的角色, `banned=false`查询未被封禁的角色                                          |
 |skin    |`skin=http://example.com/skin_.png`查询使用`http://example.com/skin_.png`作为皮肤的角色, 空串代表没有皮肤 |
 |cape    |`cape=http://example.com/cape_.png`查询使用`http://example.com/cape_.png`作为披风的角色, 空串代表没有披风 |
+|elytra  |`elytra=http://example.com/elytra_.png`查询使用`http://example.com/cape_.png`作为elytra的角色, 空串代表没有elytra |
 |model   |`model=STEVE`查询steve类型的角色, `model=ALEX`查询alex类型的角色, 注意区分大小写                          |
 |serverId|`serverId=12345678abcdefg`查询12345678abcdefg这个serverId所属的角色, 因为serverId在mc客户端/服务端双方完成登录验证后就会被清除, 所以具有很强的时效性(几秒到几分钟内失效)|
 
@@ -126,6 +127,7 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
   "banned" : <是否被封禁(true/false)>,
   "skin" : "<皮肤的URL, 空串则代表没有皮肤>",
   "cape" : "<披风的URL, 空串则代表没有披风>",
+  "elytra" : "<elytra的URL, 空串则代表没有elytra>",
   "model" : "<角色类型(STEVE/ALEX)>"
 }
 ```
@@ -142,6 +144,7 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
   "banned" : <是否被封禁(true/false), 可选, 默认false>,
   "skin" : "<皮肤的URL, 空串则代表没有皮肤, 可选, 默认为空>",
   "cape" : "<披风的URL, 空串则代表没有披风, 可选, 默认为空>",
+  "elytra" : "<elytra的URL, 空串则代表没有elytra, 可选, 默认为空>",
   "model" : "<角色类型(STEVE/ALEX), 可选, 默认为STEVE>"
 }
 ```
@@ -157,6 +160,7 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
   "banned" : <是否封禁(true/false), 可选>,
   "skin" : "<皮肤的URL, 空串则代表没有皮肤, 可选>",
   "cape" : "<披风的URL, 空串则代表没有披风, 可选>",
+  "elytra" : "<elytra的URL, 空串则代表没有elytra, 可选>",
   "model" : "<角色类型(STEVE/ALEX), 可选>"
 }
 ```
