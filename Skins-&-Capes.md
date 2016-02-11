@@ -1,5 +1,5 @@
 ## 皮肤以及披风的存储
-在[Manager API](https://github.com/yushijinhun/authlib-agent/wiki/Manager-API)中提到了皮肤(skin)以及披风(cape), 这两个属性其实是指向皮肤和披风的url. 对于皮肤和披风的存储有以下约定:
+在[Manager API](https://github.com/yushijinhun/authlib-agent/wiki/Manager-API)中提到了皮肤(skin)以及披风(cape)还有elytra(1.9预览版), 这些属性其实是指向皮肤, 披风和elytra的url. 对于皮肤和披风的存储有以下约定:
 * 使用PNG格式
 * 文件名应为皮肤/披风的SHA-1校验和
 
