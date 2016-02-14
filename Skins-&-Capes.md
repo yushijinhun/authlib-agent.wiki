@@ -38,7 +38,7 @@ void convertCape(File srcFile, File destFile) throws IOException {
 ```
 
 ## elytra的格式
-16w06a之后的版本才支持elytra, 一些elytra的材质可以在这里[找到](http://www.minecraftyard.com/elytra-wings-textures).
+16w06a之后的版本才支持elytra, 一些elytra的材质可以在[这里](http://www.minecraftyard.com/elytra-wings-textures)找到.
 
 ## authlib的材质白名单机制
 较高版本的authlib引入了材质白名单机制, 防止从未经授权的域名下载材质. authlib-agent提供了对此白名单的修改, 可以对[configure.sh](https://github.com/yushijinhun/authlib-agent/blob/master/configure.sh)中的`AGENT_SKIN_DOMAINS`进行配置. 填写在`AGENT_SKIN_DOMAINS`中的域名后缀将被添加到authlib的材质白名单. 白名单中默认包含下面的两项mojang的域名后缀:
