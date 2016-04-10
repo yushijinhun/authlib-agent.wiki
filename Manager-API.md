@@ -64,9 +64,12 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 {
   "id" : "<账号id>",
   "banned" : <有没有被封禁(true/false), 可选, 默认false>,
-  "twitchToken" : "<twitchToken, 没有绑定twitch则为空串, 可选, 默认为空>"
+  "twitchToken" : "<twitchToken, 没有绑定twitch则为空串, 可选, 默认为空>",
+  "password": "<明文密码，可选，默认为空>"
 }
 ```
+假如说password为空，则该用户是禁止登录的。这里的password在存储时使用sha512+salt进行散列。
+
 如果创建成功, 则返回新账号的完整信息, 返回格式同`GET /api/accounts/<账号id>`. 如果账号已存在, 则返回409.
 
 ### 更新账号信息
@@ -76,7 +79,8 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 ```
 {
   "banned" : <是否封禁(true/false), 可选>,
-  "twitchToken" : "<twitchToken, 空代表未绑定twitch, 可选>"
+  "twitchToken" : "<twitchToken, 空代表未绑定twitch, 可选>",
+  "password": "<明文密码，可选>"
 }
 ```
 如果成功更新, 则返回更新后账号的信息, 返回格式同`GET /api/accounts/<账号id>`. 如果账号不存在, 返回404.
