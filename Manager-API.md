@@ -90,6 +90,18 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 
 如果删除成功则返回204 No Content. 若账号不存在则返回404.
 
+### 登录账户
+请求方法和路径: `POST /api/login`
+
+请求格式:
+```
+{
+  "username" : "<账户id>",
+  "password": "<明文密码>"
+}
+```
+如果成功登录, 则返回账号的信息, 返回格式同`GET /api/accounts/<账号id>`. 如果登录失败（用户名或密码错误，账户被ban）, 返回403.
+
 ## 角色API
 ### 查询角色
 请求方法及路径: `GET /api/profiles`
