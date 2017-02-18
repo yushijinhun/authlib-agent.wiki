@@ -97,7 +97,8 @@ yggdrasil-backend提供了一组RESTful API用于管理, 位于`/api`下. 使用
 ```
 {
   "username" : "<账户id>",
-  "password": "<明文密码>"
+  "password": "<明文密码>",
+  "ignoreBanned": "<即使被ban也进行登录(true/false), 可选, 默认false>"
 }
 ```
 如果成功登录, 则返回账号的信息, 返回格式同`GET /api/accounts/<账号id>`. 如果登录失败（用户名或密码错误，账户被ban）, 返回403.
