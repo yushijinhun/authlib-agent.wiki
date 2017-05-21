@@ -9,7 +9,7 @@ authlib-agent是一个高可靠性, 高适用性, 用于Minecraft的, 游戏外�
 
 authlib-javaagent是一个[javaagent](http://docs.oracle.com/javase/7/docs/api/java/lang/instrument/package-summary.html), 通过在Minecraft加载类时动态修改字节码, 实现对Yggdasil API的修改, 将API重定向到自己的服务器上. (Yggdrasil: Mojang的登录服务)
 
-yggdrasil-backend是一个java编写的webapp, 实现了和Mojang Yggdrasil服务相同的API, 可以接受被authlib-javaagent重定向的请求, 完成登录验证. 同时也提供了一组[RESTful API](https://github.com/yushijinhun/authlib-agent/wiki/Manager-API), 提供了对游戏账户及角色的管理, 可以基于该API轻松开发自己的账号系统. 为了提升性能, yggdrasil-backend使用了Redis(见下图).
+yggdrasil-backend是一个java编写的webapp, 实现了和Mojang Yggdrasil服务相同的API, 可以接受被authlib-javaagent重定向的请求, 完成登录验证. 同时也提供了一组[RESTful API](https://github.com/to2mbn/authlib-agent/wiki/Manager-API), 提供了对游戏账户及角色的管理, 可以基于该API轻松开发自己的账号系统. 为了提升性能, yggdrasil-backend使用了Redis(见下图).
 
 以下是部署完成后的架构图:
 ```
