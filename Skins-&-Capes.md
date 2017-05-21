@@ -1,5 +1,5 @@
 ## 皮肤以及披风的存储
-在[Manager API](https://github.com/yushijinhun/authlib-agent/wiki/Manager-API)中提到了皮肤(skin)以及披风(cape)还有elytra(1.9预览版), 这些属性其实是指向皮肤, 披风和elytra的url. 对于皮肤和披风的存储有以下约定:
+在[Manager API](https://github.com/to2mbn/authlib-agent/wiki/Manager-API)中提到了皮肤(skin)以及披风(cape)还有elytra(1.9预览版), 这些属性其实是指向皮肤, 披风和elytra的url. 对于皮肤和披风的存储有以下约定:
 * 使用PNG格式
 * 文件名应为皮肤/披风的SHA-1校验和
 
@@ -41,7 +41,7 @@ void convertCape(File srcFile, File destFile) throws IOException {
 16w06a之后的版本才支持elytra, 一些elytra的材质可以在[这里](http://www.minecraftyard.com/elytra-wings-textures)找到.
 
 ## authlib的材质白名单机制
-较高版本的authlib引入了材质白名单机制, 防止从未经授权的域名下载材质. authlib-agent提供了对此白名单的修改, 可以对[configure.sh](https://github.com/yushijinhun/authlib-agent/blob/master/configure.sh)中的`AGENT_SKIN_DOMAINS`进行配置. 填写在`AGENT_SKIN_DOMAINS`中的域名后缀将被添加到authlib的材质白名单. 白名单中默认包含下面的两项mojang的域名后缀:
+较高版本的authlib引入了材质白名单机制, 防止从未经授权的域名下载材质. authlib-agent提供了对此白名单的修改, 可以对[configure.sh](https://github.com/to2mbn/authlib-agent/blob/master/configure.sh)中的`AGENT_SKIN_DOMAINS`进行配置. 填写在`AGENT_SKIN_DOMAINS`中的域名后缀将被添加到authlib的材质白名单. 白名单中默认包含下面的两项mojang的域名后缀:
 ```
 .minecraft.net
 .mojang.com
