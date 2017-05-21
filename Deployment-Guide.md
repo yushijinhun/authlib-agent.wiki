@@ -25,7 +25,7 @@ FLUSH PRIVILEGES;
 |配置项名称         |备注|
 |------------------|---|
 |AGENT_API_ROOT    |即yggdrasil-backend的api root. 如我要把验证服务部署到`https://auth.example.com/`下, 那么就填`https://auth.example.com/`.|
-|AGENT_SKIN_DOMAINS|可以参阅[Skins & Capes # authlib的材质白名单机制](https://github.com/yushijinhun/authlib-agent/wiki/Skins-&-Capes#authlib%E7%9A%84%E6%9D%90%E8%B4%A8%E7%99%BD%E5%90%8D%E5%8D%95%E6%9C%BA%E5%88%B6).|
+|AGENT_SKIN_DOMAINS|可以参阅[Skins & Capes # authlib的材质白名单机制](https://github.com/to2mbn/authlib-agent/wiki/Skins-&-Capes#authlib%E7%9A%84%E6%9D%90%E8%B4%A8%E7%99%BD%E5%90%8D%E5%8D%95%E6%9C%BA%E5%88%B6).|
 
 配置完后执行`./build.sh`进行构建. 如果构建顺利完成则会在当前目录下产生`authlibagent.jar`和`yggdrasil-backend.war`, 它们分别是加载到Minecraft Client/Server中的javaagent, 和yggdrasil后端.
 
@@ -56,7 +56,7 @@ yggdrasil-backend需要使用jndi数据源. 首先修改`<tomcat目录>/conf/con
 ### 防止XFF伪造
 > 关于XFF头(X-Forwarded-For)和XFF头伪造相关内容可以参阅Jerry Qu的[博文](https://imququ.com/post/x-forwarded-for-header-in-http.html).
 
-yggdrasil-backend会读取XFF头来获取客户端的真实ip, 以便进行[访问控制](https://github.com/yushijinhun/authlib-agent/wiki/Manager-API#mc%E6%9C%8D%E5%8A%A1%E7%AB%AF%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6api). 但因为XFF头可以被伪造, 所以会造成安全隐患. 解决方法是在第一级反向代理上清除客户端请求中的XFF头.
+yggdrasil-backend会读取XFF头来获取客户端的真实ip, 以便进行[访问控制](https://github.com/to2mbn/authlib-agent/wiki/Manager-API#mc%E6%9C%8D%E5%8A%A1%E7%AB%AF%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6api). 但因为XFF头可以被伪造, 所以会造成安全隐患. 解决方法是在第一级反向代理上清除客户端请求中的XFF头.
 
 #### 对于Apache
 在apache配置文件中添加:
