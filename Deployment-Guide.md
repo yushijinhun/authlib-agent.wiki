@@ -73,11 +73,14 @@ RequestHeader unset X-Forwarded-For
 proxy_set_header X-Forwarded-For $remote_addr;
 ```
 
-## 在启动器/客户端/服务端中加载authlibagent
-authlibagent.jar适用于所有java编写(或jvm语言编写)的启动器/客户端/服务端等, 需要在启动时在JVM参数中加入`-javaagent:<authlibagent.jar路径>`. 或者可以配置环境变量`JAVA_TOOL_OPTIONS`, 将其值设为`-javaagent:<authlibagent.jar路径>`.
+## 无Forge环境下加载authlibagent
+在无Forge的环境下, authlibagent需要通过javaagent来载入. 这适用于所有jvm语言编写的程序, 包括客户端, 服务端, 启动器等. 方法为: 启动时在JVM参数中加入`-javaagent:<authlibagent.jar路径>`; 或配置环境变量`JAVA_TOOL_OPTIONS`为`-javaagent:<authlibagent.jar路径>`.
 
 ### 对于BungeeCord
 如果使用bungeecord, 那么在所有服务端上都需要加载authlibagent, 但只应有bungeecord打开online-mode, 其它服务端应关闭online-mode.
 
 ### authlibagent参数
 authlibagent默认会监控所有类加载(白名单内的包除外), 对字节码中的字符串常量进行分析和替换. 一般来说, 这不会造成明显的性能损耗. 该功能可以提供在`-javaagent:<authlibagent.jar路径>`后添加`=-exhaustive`关闭(添加`=+exhaustive`则开启, 该功能默认开启). 此时, authlibagent只会监控authlib中及bungeecord中几个的类, 进行预设好的字节码替换.
+
+## Forge环境下加载authlibagent
+如果您使用forge, 只需要将authlibagent.jar放入mods文件夹即可. 当然, 通过javaagent加载也是可以的.
