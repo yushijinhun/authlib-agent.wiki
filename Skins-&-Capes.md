@@ -1,7 +1,9 @@
 ## 皮肤以及披风的存储
 在[Manager API](https://github.com/to2mbn/authlib-agent/wiki/Manager-API)中提到了皮肤(skin)以及披风(cape)还有elytra(1.9预览版), 这些属性其实是指向皮肤, 披风和elytra的url. 对于皮肤和披风的存储有以下约定:
 * 使用PNG格式
-* 文件名应为皮肤/披风的SHA-1校验和
+* 文件名应为皮肤/披风的~~SHA-1~~校验和
+
+> 注意，文件名并非~~SHA-1~~校验和，从长度上看应为SHA-256。但计算文件的SHA-256与之并不相符，目前文件名生成方式依然不明。
 
 例如, 以下url是符合约定的:
 ```
