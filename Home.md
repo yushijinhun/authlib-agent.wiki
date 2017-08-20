@@ -1,6 +1,6 @@
 Welcome to the authlib-agent wiki!
 
-> 此项目已有替代品：[authlib-tweaker](https://github.com/to2mbn/authlib-injector)，
+> 此项目已有替代品：[authlib-injector](https://github.com/to2mbn/authlib-injector)，
 > 因此该项目除bug修复外，**将不会再加入新功能**。
 
 > 注意: 本项目是面向开发者的.
