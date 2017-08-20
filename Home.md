@@ -1,6 +1,9 @@
 Welcome to the authlib-agent wiki!
 
-> **注意: 本项目是面向开发者的.**
+> 此项目已有替代品：[authlib-tweaker](https://github.com/to2mbn/authlib-injector)，
+> 因此该项目除bug修复外，**将不会再加入新功能**。
+
+> 注意: 本项目是面向开发者的.
 
 authlib-agent是一个高可靠性, 高适用性, 用于Minecraft的, 游戏外登录及皮肤解决方案. 支持Minecraft1.7+, Craftbukkit, Spigot, Bungeecord等. 通过对正版登录API的重定向, 实现了一个功能和正版几乎一样的游戏外登录系统.
 
