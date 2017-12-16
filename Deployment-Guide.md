@@ -51,7 +51,7 @@ yggdrasil-backend需要使用jndi数据源. 首先修改`<tomcat目录>/conf/con
 ```
 
 ## 配置Apache/Nginx
-由于yggdrasil-backend的没有对管理api没有进行访问控制, 所以强烈不建议直接把tomcat对外暴露. 举上文的例子, 如果AGENT_API_ROOT为`https://auth.example.com/`, 那么就可以在auth.example.com上配置虚拟目录反向代理, 将`/`反向代理到tomcat的`/yggdrasil-backend/yggdrasil`.
+由于yggdrasil-backend的没有对管理api没有进行访问控制, 所以强烈不建议直接把tomcat对外暴露. 举上文的例子, 如果AGENT_API_ROOT为`https://auth.example.com/`, 那么就可以在auth.example.com上配置虚拟目录反向代理, 将`/`反向代理到tomcat的`/yggdrasil-backend/yggdrasil/`.
 
 ### 防止XFF伪造
 > 关于XFF头(X-Forwarded-For)和XFF头伪造相关内容可以参阅Jerry Qu的[博文](https://imququ.com/post/x-forwarded-for-header-in-http.html).
